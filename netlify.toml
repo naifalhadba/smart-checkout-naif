@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+[functions]
+  included_files = ["netlify/functions/admin.html"]
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+[[redirects]]
+  from = "/admin"
+  to = "/.netlify/functions/api/admin-page"
+  status = 200
